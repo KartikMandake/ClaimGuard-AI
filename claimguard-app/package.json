@@ -1,0 +1,18 @@
+{
+  "name": "claimguard-app",
+  "version": "1.0.0",
+  "description": "ClaimGuard AI Claims Platform Full-Stack Application",
+  "main": "index.js",
+  "scripts": {
+    "install-all": "npm install && npm install --prefix backend && npm install --prefix frontend",
+    "db:init": "npm run db:init --prefix backend",
+    "start": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "start-all": "concurrently \"npm run backend\" \"npm run frontend\" \"npm run ml\"",
+    "backend": "npm run start --prefix backend",
+    "frontend": "npm run dev --prefix frontend",
+    "ml": "node ml-service/run.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

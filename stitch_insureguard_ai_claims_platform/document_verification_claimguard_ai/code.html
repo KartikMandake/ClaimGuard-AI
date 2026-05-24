@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Document Verification | ClaimGuard AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e1e2e8",
+                        "primary-fixed-dim": "#9ecaff",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "primary-fixed": "#d1e4ff",
+                        "surface-dim": "#d8dae0",
+                        "surface-container": "#eceef4",
+                        "on-surface": "#191c20",
+                        "secondary-container": "#b2c9fe",
+                        "inverse-on-surface": "#eff0f6",
+                        "tertiary-fixed": "#89f5e7",
+                        "outline": "#717781",
+                        "secondary-fixed-dim": "#afc6fb",
+                        "inverse-primary": "#9ecaff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001d36",
+                        "secondary": "#475e8c",
+                        "on-surface-variant": "#414750",
+                        "inverse-surface": "#2e3135",
+                        "surface-container-high": "#e6e8ee",
+                        "on-secondary-fixed-variant": "#2e4673",
+                        "on-primary-fixed-variant": "#00497c",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#ddfff9",
+                        "secondary-fixed": "#d8e2ff",
+                        "background": "#f8f9ff",
+                        "surface-tint": "#0b61a1",
+                        "surface-container-highest": "#e1e2e8",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f2f3f9",
+                        "surface": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "primary": "#005c9b",
+                        "tertiary": "#00655c",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#3c5482",
+                        "tertiary-fixed-dim": "#6bd8cb",
+                        "on-background": "#191c20",
+                        "on-primary-container": "#f5f8ff",
+                        "outline-variant": "#c1c7d2",
+                        "tertiary-container": "#008075",
+                        "on-secondary-fixed": "#001a41",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#00201d",
+                        "primary-container": "#2e75b6",
+                        "surface-bright": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "sidebar-width": "260px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "gutter": "20px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "header-height": "64px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .ai-card-accent { border-left: 4px solid #00655c; background-color: #f0fffa; }
+        .glass-panel { backdrop-filter: blur(8px); background-color: rgba(255, 255, 255, 0.8); }
+        body { background-color: #f8f9ff; color: #191c20; font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="flex overflow-hidden h-screen">
+<!-- Sidebar (Shared Component: SideNavBar) -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-secondary-fixed-dim dark:bg-on-secondary-fixed shadow-sm flex flex-col z-50">
+<div class="p-6">
+<h1 class="text-headline-sm font-bold text-white">ClaimGuard AI</h1>
+<p class="text-label-sm text-primary-fixed-dim uppercase tracking-widest mt-1">Vigilance Engine</p>
+</div>
+<nav class="flex-1 mt-4">
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">security</span>
+                    Claims Analysis
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-white border-l-4 border-primary-fixed bg-on-secondary-fixed-variant font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">manage_search</span>
+                    Investigation Queue
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">hub</span>
+                    Network Link Analysis
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">assessment</span>
+                    Risk Reports
+                </a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</div>
+</nav>
+<div class="p-4 bg-on-secondary-fixed">
+<button class="w-full py-3 bg-primary-container text-white rounded-lg font-label-md flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined">add</span>
+                New Investigation
+            </button>
+</div>
+<div class="border-t border-outline-variant/20 p-4">
+<a class="flex items-center gap-3 px-4 py-2 text-outline-variant hover:text-white transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">help</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 px-4 py-2 text-outline-variant hover:text-white transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="flex-1 ml-[260px] flex flex-col h-screen overflow-hidden">
+<!-- Top Navigation (Shared Component: TopNavBar) -->
+<header class="flex justify-between items-center h-16 px-8 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline shadow-sm shrink-0">
+<div class="flex items-center gap-4">
+<div class="bg-surface-container flex items-center px-3 py-1.5 rounded-full border border-outline-variant w-96">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full ml-2 text-on-surface" placeholder="Search investigations or claim IDs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded border border-outline-variant">
+<span class="text-label-sm text-on-surface-variant font-bold">SENIOR INVESTIGATOR</span>
+</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">settings</span>
+</div>
+<div class="h-8 w-8 rounded-full overflow-hidden bg-outline-variant">
+<img alt="User Avatar" data-alt="A professional headshot of a corporate investigator with a serious and focused expression. The lighting is crisp and cool, reflecting a modern office environment with subtle blue and grey tones. The investigator is dressed in a dark business suit, conveying authority and technical expertise in a clean, high-contrast style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGnABic0zd8dUsCdRB-jKPTTerdwusljIc6CQk44ZjqDhMZTz09UjC3gbZ3iwV7b26tNAzsNueRMdSTRuGvqvma7omH-J-HTlHP0TLXiH2RUAqL9sTILio5mCgJoBrIJ26xg4lT6yGQSZ49LuRphBXS_Oemn5s-WtcLudUK0LCAEfc247ad4vef92aBfTFjOsNRY5oQc-vlZtiBGleSeWBMwg2n7fs1HLT3oscilVpC46VQAs1oDs8fNIIb8BhqMDsB4FjFrQN3rle"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="flex-1 overflow-y-auto p-8 space-y-6">
+<!-- Breadcrumbs / Title -->
+<div class="flex justify-between items-end">
+<div>
+<div class="flex items-center gap-2 text-label-sm text-outline mb-1">
+<span>Claims</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>CLM-88294</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-bold">Document Verification</span>
+</div>
+<h2 class="text-display-lg font-display-lg text-on-surface">Document Verification Module</h2>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-outline text-on-surface rounded font-label-md hover:bg-surface-container-high transition-colors">Export Report</button>
+<button class="px-6 py-2 bg-primary text-white rounded font-label-md hover:opacity-90 transition-opacity">Verify Documents</button>
+</div>
+</div>
+<!-- Dashboard Bento Layout -->
+<div class="grid grid-cols-12 gap-6 h-[calc(100vh-250px)]">
+<!-- Left Panel: Document Upload (6 Columns) -->
+<section class="col-span-12 lg:col-span-6 flex flex-col bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+<!-- Custom Tabs -->
+<div class="bg-surface-container flex border-b border-outline-variant">
+<button class="px-6 py-4 text-primary font-bold border-b-2 border-primary text-label-md bg-white">Insurance Policy</button>
+<button class="px-6 py-4 text-on-surface-variant hover:text-primary text-label-md transition-colors">Vehicle RC</button>
+<button class="px-6 py-4 text-on-surface-variant hover:text-primary text-label-md transition-colors">Driving Licence</button>
+<button class="px-6 py-4 text-on-surface-variant hover:text-primary text-label-md transition-colors">FIR Copy</button>
+<button class="px-6 py-4 text-on-surface-variant hover:text-primary text-label-md transition-colors">Repair Estimate</button>
+</div>
+<div class="flex-1 p-6 flex flex-col space-y-6 overflow-y-auto">
+<!-- Drag & Drop Zone -->
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-10 flex flex-col items-center justify-center bg-background group hover:border-primary transition-colors cursor-pointer">
+<div class="h-12 w-12 bg-primary-container/10 rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary text-[32px]">cloud_upload</span>
+</div>
+<p class="text-headline-sm font-headline-sm text-on-surface mb-2">Drag and drop file to upload</p>
+<p class="text-body-md text-on-surface-variant mb-4">PDF, PNG, JPG (Max 10MB)</p>
+<button class="px-4 py-2 bg-surface-container-high border border-outline-variant text-on-surface rounded font-label-md group-hover:bg-primary group-hover:text-white transition-all">Select Files</button>
+</div>
+<!-- Current Uploads (Thumbnails) -->
+<div>
+<h3 class="text-label-md text-outline uppercase tracking-wider mb-4">Selected Files</h3>
+<div class="grid grid-cols-3 gap-4">
+<div class="relative group aspect-[4/3] rounded-lg border border-outline-variant overflow-hidden bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="A clean, minimalist graphic representation of a scanned digital document. The aesthetic is modern and professional, featuring abstract patterns of text and blue-tinted paper textures. The overall mood is cold and analytical, using a high-key lighting style to emphasize digital clarity and data integrity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAVB4nZ4gnk12lRDbQHKiGOuu29g76vAnOP8BwWrTMrTwLDf_6YJ-Yh5bDGNUnqKff69SSivcntKQmWMe37Q3OOLZh9uT76ZhJrZddbJ8b9-RlRJNKCEkAppu9eGdIfBxFSsAvrnENKaiWDV1oSFhOAFYpIOdQLRc9Imw5Z4tUtaJ53E7v97tYcyiK6TokvUsM9VPEBvZYzLOO-2QK44sW8ce7mxRiEL-tGTjbnlJupT6VmoxdOBDZC2IcYAIFCsMfSUrld7913rUU"/>
+<div class="absolute inset-0 bg-on-surface/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-white cursor-pointer">visibility</span>
+<span class="material-symbols-outlined text-white cursor-pointer">delete</span>
+</div>
+<div class="absolute bottom-0 w-full bg-white/90 p-2 border-t border-outline-variant">
+<p class="text-[10px] font-bold truncate text-on-surface">INSURANCE_POLICY_V1.PDF</p>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center border border-outline-variant border-dashed rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors cursor-pointer group">
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary">add_circle</span>
+<span class="text-label-sm text-outline-variant mt-2">Add more</span>
+</div>
+</div>
+</div>
+<!-- Metadata Context -->
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary text-[18px]">info</span>
+<span class="text-label-md font-bold text-on-surface">Document Context</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-label-sm text-outline">Category</p>
+<p class="text-body-sm text-on-surface font-medium">Commercial Vehicle Policy</p>
+</div>
+<div>
+<p class="text-label-sm text-outline">Issue Date</p>
+<p class="text-body-sm text-on-surface font-medium">12 Oct 2023</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Verification Results (6 Columns) -->
+<section class="col-span-12 lg:col-span-6 flex flex-col gap-6 overflow-y-auto">
+<!-- Scoring Summary Card -->
+<div class="ai-card-accent p-6 rounded-xl shadow-sm border border-outline-variant">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">AI Verification Analysis</h3>
+<p class="text-body-md text-on-surface-variant">Computed confidence based on forensic scanning</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[32px] font-bold text-tertiary">92%</span>
+<span class="text-label-sm text-tertiary-container uppercase font-bold px-2 py-0.5 bg-tertiary-fixed rounded">HIGH TRUST</span>
+</div>
+</div>
+</div>
+<!-- Checklist Panel -->
+<div class="bg-white border border-outline-variant rounded-xl shadow-sm flex-1 overflow-hidden flex flex-col">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-container-lowest flex justify-between items-center">
+<span class="text-label-md font-bold uppercase text-outline">Verification Checklist</span>
+<span class="text-label-sm text-on-surface-variant italic">Refreshed 2 mins ago</span>
+</div>
+<div class="p-6 space-y-4 flex-1 overflow-y-auto">
+<!-- Verification Items -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="h-8 w-8 rounded-full bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<p class="text-body-md font-bold text-on-surface">Authenticity Scan</p>
+<p class="text-body-sm text-on-surface-variant">QR code match and issuer database cross-check</p>
+</div>
+</div>
+<span class="text-label-sm font-bold text-tertiary">PASSED</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="h-8 w-8 rounded-full bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<p class="text-body-md font-bold text-on-surface">Font Consistency</p>
+<p class="text-body-sm text-on-surface-variant">Typography analysis for atypical character spacing</p>
+</div>
+</div>
+<span class="text-label-sm font-bold text-tertiary">PASSED</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="h-8 w-8 rounded-full bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<p class="text-body-md font-bold text-on-surface">Signature Presence</p>
+<p class="text-body-sm text-on-surface-variant">Wet-ink signature detection and orientation</p>
+</div>
+</div>
+<span class="text-label-sm font-bold text-tertiary">PASSED</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-error-container/30 rounded-lg border border-error/20">
+<div class="flex items-center gap-4">
+<div class="h-8 w-8 rounded-full bg-error/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div>
+<p class="text-body-md font-bold text-error">Tampering Indicators</p>
+<p class="text-body-sm text-on-error-container">Subtle pixels shifts detected near 'Coverage Amount'</p>
+</div>
+</div>
+<span class="text-label-sm font-bold text-error">FLAGGED</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="h-8 w-8 rounded-full bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div>
+<p class="text-body-md font-bold text-on-surface">Date Validity Check</p>
+<p class="text-body-sm text-on-surface-variant">Policy active on date of loss (14 Jan 2024)</p>
+</div>
+</div>
+<span class="text-label-sm font-bold text-tertiary">PASSED</span>
+</div>
+</div>
+<!-- AI Logic Explanation -->
+<div class="p-6 bg-on-tertiary-fixed-variant text-white border-t border-outline-variant">
+<h4 class="text-label-md font-bold mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">psychology</span>
+                                AI INVESTIGATOR NOTES
+                            </h4>
+<p class="text-body-sm opacity-90 leading-relaxed">
+                                Document forensic analysis indicates high structural integrity. However, the system flagged a marginal discrepancy in the background noise pattern surrounding the "Total Insured Value" numeric field, suggesting potential digital overlay. Manual review of the high-res TIFF is recommended.
+                            </p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for the upload zone
+        const dropZone = document.querySelector('.border-dashed');
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('bg-primary-container/10', 'border-primary');
+        });
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('bg-primary-container/10', 'border-primary');
+        });
+
+        // Tab switching simulation
+        const tabs = document.querySelectorAll('button.px-6.py-4');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => {
+                    t.classList.remove('text-primary', 'font-bold', 'border-b-2', 'border-primary', 'bg-white');
+                    t.classList.add('text-on-surface-variant');
+                });
+                tab.classList.add('text-primary', 'font-bold', 'border-b-2', 'border-primary', 'bg-white');
+                tab.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

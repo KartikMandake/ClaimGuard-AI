@@ -1,0 +1,238 @@
+{
+  "claims": [
+    {
+      "id": "CLM-82910",
+      "customerName": "Sarah Jenkins",
+      "date": "2026-05-20",
+      "vehicleReg": "AX72 KPL",
+      "amount": 12450,
+      "status": "Under Review",
+      "fraudScore": 88,
+      "riskLevel": "High",
+      "assignedTo": "Alex Mercer",
+      "title": "Rear-end collision on Highway 10",
+      "description": "Vehicle was hit from behind by another driver while waiting at a red traffic light on highway intersection. Severe trunk and bumper damage.",
+      "location": "Highway 10 Intersection, NY",
+      "evidence": [
+        "dashcam_footage_01.jpg",
+        "damage_rear_bumper.jpg"
+      ],
+      "verificationChecklist": {
+        "authenticityScan": "PASSED",
+        "fontConsistency": "PASSED",
+        "signaturePresence": "PASSED",
+        "tamperingIndicators": "FLAGGED",
+        "dateValidityCheck": "PASSED"
+      },
+      "aiNotes": "Document forensic analysis indicates high structural integrity. However, the system flagged a marginal discrepancy in the background noise pattern surrounding the 'Total Insured Value' numeric field, suggesting potential digital overlay. Manual review of the high-res TIFF is recommended."
+    },
+    {
+      "id": "CLM-82894",
+      "customerName": "Michael Thorne",
+      "date": "2026-05-19",
+      "vehicleReg": "GJ22 WMR",
+      "amount": 3120.5,
+      "status": "Approved",
+      "fraudScore": 12,
+      "riskLevel": "Low",
+      "assignedTo": "System Auto",
+      "title": "Windshield crack from road debris",
+      "description": "A pebble flew off a commercial construction truck and hit the front windshield, creating a spiderweb crack across the driver's field of view.",
+      "location": "Route 4 Westbound, NJ",
+      "evidence": [
+        "windshield_crack.jpg"
+      ],
+      "verificationChecklist": {
+        "authenticityScan": "PASSED",
+        "fontConsistency": "PASSED",
+        "signaturePresence": "PASSED",
+        "tamperingIndicators": "PASSED",
+        "dateValidityCheck": "PASSED"
+      },
+      "aiNotes": "No tampering patterns detected. Damage matches weather and speed telemetry. Auto-approved by low-risk triage engine."
+    },
+    {
+      "id": "CLM-82881",
+      "customerName": "Elena Rodriguez",
+      "date": "2026-05-18",
+      "vehicleReg": "BV69 TXS",
+      "amount": 5400,
+      "status": "Pending",
+      "fraudScore": 52,
+      "riskLevel": "Medium",
+      "assignedTo": "J. Wilson",
+      "title": "Side mirror and door dent in parking lot",
+      "description": "Returned to parked vehicle in shopping mall parking area to find the left side passenger door dented and side view mirror completely shattered. Suspect hit-and-run.",
+      "location": "Queens Mall Parking Structure, QN",
+      "evidence": [
+        "door_dent.jpg",
+        "mirror_shattered.png"
+      ],
+      "verificationChecklist": {
+        "authenticityScan": "PASSED",
+        "fontConsistency": "PASSED",
+        "signaturePresence": "PASSED",
+        "tamperingIndicators": "PASSED",
+        "dateValidityCheck": "PASSED"
+      },
+      "aiNotes": "Security logs from local cameras confirm a silver SUV made contact and drove off. High validation match on location details."
+    },
+    {
+      "id": "CLM-82875",
+      "customerName": "David Chen",
+      "date": "2026-05-17",
+      "vehicleReg": "LR21 YHG",
+      "amount": 22000,
+      "status": "Under Review",
+      "fraudScore": 91,
+      "riskLevel": "High",
+      "assignedTo": "Alex Mercer",
+      "title": "Solo crash into guardrail",
+      "description": "Lost control of vehicle during heavy storm on slick curves and slid sideways into highway metal guardrail causing heavy passenger side structure damage.",
+      "location": "Palisades Parkway, Mile 14",
+      "evidence": [
+        "guardrail_collision.jpg",
+        "towing_receipt.pdf"
+      ],
+      "verificationChecklist": {
+        "authenticityScan": "PASSED",
+        "fontConsistency": "PASSED",
+        "signaturePresence": "PASSED",
+        "tamperingIndicators": "FLAGGED",
+        "dateValidityCheck": "PASSED"
+      },
+      "aiNotes": "Flagged for multiple anomalies. Metadata on the towing receipt shows creation date prior to the reported accident time. High probability of time-shifting fraud."
+    },
+    {
+      "id": "CLM-88219-X",
+      "customerName": "James Henderson",
+      "date": "2026-05-15",
+      "vehicleReg": "GB22 FKZ",
+      "amount": 12450,
+      "status": "Rejected",
+      "fraudScore": 94,
+      "riskLevel": "High",
+      "assignedTo": "Sarah Kinsley",
+      "title": "Multi-car pileup claim",
+      "description": "Claim filed for collision damages sustained in a three-car pileup during evening rush hour traffic.",
+      "location": "Broad Street & 5th Ave",
+      "evidence": [
+        "accident_scene.jpg"
+      ],
+      "verificationChecklist": {
+        "authenticityScan": "FAILED",
+        "fontConsistency": "PASSED",
+        "signaturePresence": "PASSED",
+        "tamperingIndicators": "FLAGGED",
+        "dateValidityCheck": "PASSED"
+      },
+      "aiNotes": "Fraud network scan shows vehicle registered under GB22 FKZ has been claimed in three different accidents across different policy holders in the last 18 months."
+    }
+  ],
+  "users": [
+    {
+      "id": "USR-8821",
+      "name": "Sarah Kinsley",
+      "role": "Senior Investigator",
+      "email": "sarah.k@claimguard.ai",
+      "status": "Active"
+    },
+    {
+      "id": "USR-9012",
+      "name": "Robert Miller",
+      "role": "Risk Analyst",
+      "email": "robert.m@claimguard.ai",
+      "status": "Active"
+    },
+    {
+      "id": "USR-7433",
+      "name": "Jane Pearson",
+      "role": "Claims Processor",
+      "email": "jane.p@claimguard.ai",
+      "status": "Inactive"
+    },
+    {
+      "id": "USR-9421",
+      "name": "Alex Mercer",
+      "role": "Senior Investigator",
+      "email": "alex.m@claimguard.ai",
+      "status": "Active"
+    },
+    {
+      "id": "USR-7030",
+      "name": "Alex Mercer",
+      "role": "Senior Investigator",
+      "email": "investigator@claimguard.ai",
+      "status": "Active"
+    }
+  ],
+  "models": [
+    {
+      "id": "efficientnet",
+      "name": "EfficientNet v2.1",
+      "type": "Vision & Feature Extraction",
+      "status": "ACTIVE",
+      "lastTrained": "2026-04-12",
+      "color": "tertiary"
+    },
+    {
+      "id": "yolov8",
+      "name": "YOLO v8",
+      "type": "Object & Damage Detection",
+      "status": "IDLE",
+      "lastTrained": "2026-05-04",
+      "color": "primary"
+    },
+    {
+      "id": "fraudnet",
+      "name": "LSTM FraudNet",
+      "type": "Temporal Pattern Analysis",
+      "status": "UPDATING",
+      "progress": 65,
+      "lastTrained": "2026-05-22",
+      "color": "error"
+    }
+  ],
+  "auditLogs": [
+    {
+      "timestamp": "2026-05-22T14:17:10.500Z",
+      "userId": "USR-7030",
+      "username": "Alex Mercer",
+      "action": "User Registered",
+      "details": "Registered profile for investigator@claimguard.ai as Senior Investigator",
+      "ipAddress": "::1"
+    },
+    {
+      "timestamp": "2026-05-22T15:22:04Z",
+      "userId": "USR-9421",
+      "username": "Alex Mercer",
+      "action": "Claim Reviewed",
+      "details": "Opened CLM-82910 for investigation",
+      "ipAddress": "10.122.34.8"
+    },
+    {
+      "timestamp": "2026-05-22T14:48:10Z",
+      "userId": "USR-8821",
+      "username": "Sarah Kinsley",
+      "action": "Status Changed",
+      "details": "Claim CLM-88219-X marked as Rejected",
+      "ipAddress": "10.122.34.12"
+    },
+    {
+      "timestamp": "2026-05-22T12:05:55Z",
+      "userId": "System Auto",
+      "username": "Auto Engine",
+      "action": "Claim Approved",
+      "details": "Claim CLM-82894 auto-approved based on 12% Low risk score",
+      "ipAddress": "localhost"
+    },
+    {
+      "timestamp": "2026-05-22T10:12:30Z",
+      "userId": "USR-9012",
+      "username": "Robert Miller",
+      "action": "Model Retrained",
+      "details": "Triggered retraining for YOLO v8",
+      "ipAddress": "10.122.34.15"
+    }
+  ]
+}

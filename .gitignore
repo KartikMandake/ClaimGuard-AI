@@ -1,0 +1,39 @@
+# Datasets
+datasets/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.log
+
+# ML model weights & training runs (large binary files)
+*.pt
+*.pth
+*.h5
+*.pkl
+runs/
+weights/
+
+# Node
+node_modules/
+
+# Environment files
+.env
+!.env.example
+
+# Archives
+*.zip
+
+# IDE
+.vscode/
+.idea/
+
+# Claude internal
+.claude/

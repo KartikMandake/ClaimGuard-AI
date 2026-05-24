@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fraud Analysis Report | ClaimGuard AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e1e2e8",
+                        "primary-fixed-dim": "#9ecaff",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "primary-fixed": "#d1e4ff",
+                        "surface-dim": "#d8dae0",
+                        "surface-container": "#eceef4",
+                        "on-surface": "#191c20",
+                        "secondary-container": "#b2c9fe",
+                        "inverse-on-surface": "#eff0f6",
+                        "tertiary-fixed": "#89f5e7",
+                        "outline": "#717781",
+                        "secondary-fixed-dim": "#afc6fb",
+                        "inverse-primary": "#9ecaff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001d36",
+                        "secondary": "#475e8c",
+                        "on-surface-variant": "#414750",
+                        "inverse-surface": "#2e3135",
+                        "surface-container-high": "#e6e8ee",
+                        "on-secondary-fixed-variant": "#2e4673",
+                        "on-primary-fixed-variant": "#00497c",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#ddfff9",
+                        "secondary-fixed": "#d8e2ff",
+                        "background": "#f8f9ff",
+                        "surface-tint": "#0b61a1",
+                        "surface-container-highest": "#e1e2e8",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f2f3f9",
+                        "surface": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "primary": "#005c9b",
+                        "tertiary": "#00655c",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#3c5482",
+                        "tertiary-fixed-dim": "#6bd8cb",
+                        "on-background": "#191c20",
+                        "on-primary-container": "#f5f8ff",
+                        "outline-variant": "#c1c7d2",
+                        "tertiary-container": "#008075",
+                        "on-secondary-fixed": "#001a41",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#00201d",
+                        "primary-container": "#2e75b6",
+                        "surface-bright": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "sidebar-width": "260px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "gutter": "20px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "header-height": "64px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ai-card {
+            border-left: 4px solid #008075;
+            background-color: #f0fdfa;
+        }
+        .fraud-high {
+            background-color: #ba1a1a;
+            color: white;
+        }
+        .scanline {
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 128, 117, 0.5);
+            top: 0;
+            animation: scan 3s linear infinite;
+        }
+        @keyframes scan {
+            from { top: 0; }
+            to { top: 100%; }
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-secondary-fixed-dim dark:bg-on-secondary-fixed flex flex-col shadow-sm z-50">
+<div class="p-lg">
+<span class="text-headline-sm font-headline-sm font-bold text-white">ClaimGuard AI</span>
+<p class="text-label-sm text-outline-variant opacity-80 uppercase tracking-widest mt-1">Vigilance Engine</p>
+</div>
+<nav class="flex-1 px-sm space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white border-l-4 border-primary-fixed bg-on-secondary-fixed-variant group" href="#">
+<span class="material-symbols-outlined" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-body-md">Claims Analysis</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="manage_search">manage_search</span>
+<span class="font-body-md">Investigation Queue</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="font-body-md">Network Link Analysis</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+<span class="font-body-md">Risk Reports</span>
+</a>
+</nav>
+<div class="p-md mt-auto space-y-1">
+<button class="w-full flex items-center justify-center gap-2 bg-primary-container text-white py-3 rounded hover:bg-opacity-90 transition-all font-label-md uppercase tracking-wide shadow-sm">
+<span class="material-symbols-outlined text-[20px]" data-icon="add">add</span>
+                New Investigation
+            </button>
+<div class="pt-4 border-t border-on-secondary-fixed-variant mt-4">
+<a class="flex items-center gap-3 px-4 py-2 text-outline-variant hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span class="text-body-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-outline-variant hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="logout">logout</span>
+<span class="text-body-sm">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Header -->
+<header class="flex justify-between items-center h-16 px-8 ml-[260px] w-[calc(100%-260px)] bg-surface border-b border-outline-variant shadow-sm sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<span class="font-headline-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="chevron_left">chevron_left</span>
+                Claim #CL-88219-F
+            </span>
+<span class="bg-surface-container px-3 py-1 text-label-md text-on-surface-variant rounded">Senior Investigator View</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="font-label-md text-on-surface">V. Kholin</p>
+<p class="text-[10px] text-outline uppercase tracking-wider">ID: 992-AI</p>
+</div>
+<img alt="User Avatar" class="w-10 h-10 rounded-full border border-outline-variant object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeWuZTMnM5OiJuJCSPVmpRUfOAsSczkvqATrFunu1XGDFVqca9OmDjnoR5wAERU8RR8DWfuMzvFF5WHkFh-ZCp-uQ93vFok_jSR4v9YeOkkSpQ7O_BW-erszH6ta7GN5Vwu1wir14QFpI7gisQfWkZX6ob9b3ftlPsofyS2LwdoTV0zIVw1jUSJ6N7RPUK-SW9D-rfOnL9VoDZFmKTbwL9q5znsrNFYyMjtZEysbY_zho-t4vPLoAHwATmGM7NPAC7fo7FKtEtWC53"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[260px] p-xl min-h-[calc(100vh-64px)]">
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Column (60%) -->
+<div class="col-span-12 lg:col-span-7 space-y-gutter">
+<!-- Visual Analysis Gallery -->
+<div class="bg-surface-container-lowest rounded shadow-sm border border-outline-variant overflow-hidden">
+<div class="px-md py-sm bg-surface-container-high border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-label-md uppercase tracking-widest text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="visibility">visibility</span>
+                            Neural Inspection Panel
+                        </h3>
+<div class="flex gap-2">
+<button class="p-1 hover:bg-surface-variant rounded transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="zoom_in">zoom_in</span></button>
+<button class="p-1 hover:bg-surface-variant rounded transition-colors"><span class="material-symbols-outlined text-[20px]" data-icon="layers">layers</span></button>
+</div>
+</div>
+<div class="p-md grid grid-cols-2 gap-4">
+<!-- Source vs ELA -->
+<div class="space-y-2">
+<div class="relative aspect-video rounded border border-outline-variant overflow-hidden group">
+<img alt="Original Vehicle" class="w-full h-full object-cover" data-alt="A detailed, professional studio photograph of a silver sedan with front-end collision damage. The car is positioned in a neutral, well-lit garage environment with cool-toned studio lighting. The image exhibits high resolution and sharp focus on the dented bumper and cracked headlight. A clean, clinical, corporate insurance aesthetic with a soft blue and white color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA27F0z2isWFU_NsPmFu1GDr5i-XO29RiJyB_jK7JsPmajXE78VpjGpxCHhVTwB6-U4WdjHpPN4vHFGUTVwLSXSsVT1xvcSA9v9AWIJzQpfSnZEKldpbGEIRMumRqgVyr2esudq2HhIqlBmnsYsRsquYaKs8QAEWkN7PeZVVlK9rV_2BrHcb2aiCQHV-IV84UX608vixkFkmjMvzOh7rN9mwD99xGeK9ryGQdM5bIpAracUoP0t_sTXJ5N7cKSAJC3uWj5dHQytnopC"/>
+<div class="absolute top-2 left-2 bg-black/60 text-white text-[10px] px-2 py-1 uppercase rounded">Original Input</div>
+</div>
+<div class="relative aspect-video rounded border border-outline-variant overflow-hidden bg-black group">
+<div class="scanline"></div>
+<img alt="ELA Heatmap" class="w-full h-full object-cover opacity-60 mix-blend-screen" data-alt="A technical Error Level Analysis (ELA) visualization of a car image, showing high-frequency digital artifacts as bright, pixelated glowing patterns against a deep black background. Areas of potential image manipulation are highlighted with intense white and neon purple noise clusters. The overall mood is high-tech, forensic, and analytical, using a dark mode aesthetic with vibrant, glowing data points." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKzEbfDrUtE7YPSmFJfvEG5CSvsW_UbEzmTf5XoUcMI4pI8ZBS1eRQQhNw7M390c_MpVqI9K2DS0zcLYY0FfoRso_y7KX4HFcLZwCHAq2qAnk35qlZOE1kim3EEPCzbENnxAohlr_PQm0JhY0FxFSMqKOe8gXKusmGowWHC6xgud6lg8M4Ww0V5UfETt545XUaavtALCrb7uo2fN97sPi-dOPwyoRiGZ2VIAkrRj1Otz7IUe0R1Kby2fQ0VPpfw-qSHIc0Aap1e9nq"/>
+<div class="absolute top-2 left-2 bg-primary/80 text-white text-[10px] px-2 py-1 uppercase rounded">ELA Analysis (High Contrast)</div>
+</div>
+</div>
+<!-- Damage Detection vs Segmentation -->
+<div class="space-y-2">
+<div class="relative aspect-video rounded border border-outline-variant overflow-hidden group">
+<img alt="YOLO Detection" class="w-full h-full object-cover" data-alt="An analytical view of car damage with digital computer vision overlays. Thin, sharp bounding boxes in bright yellow and neon green surround specific points of damage like scratches and dents. Each box is accompanied by small, technical text labels and confidence percentages. The lighting is bright and even, highlighting the clinical nature of the automated damage assessment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNk0-hajAs8PAvCmdaSAGsPNISew7eTka_PwxN-rWyTd8HlwTPy5C5YTSa_CDynfwlIt5HXTJ3HQFH_b4xR6WEpm-A7ztDSXhzGUGm9he-5geqxplEMIWrzI5boRz0iWn0J9UNP-4pwlV-5PckTzRL0A0SH6ioe6zrpEax-cwt4E1NQZBZSh_DB_0Rxjk_LWYidM7idNPoE1muYTvX0xvc8NdOwbiDXfg6RZCa-vwY0f676AJ7YwPFpEZjy9P61qDWkBPpEnfl8SHT"/>
+<!-- Mock Bounding Boxes -->
+<div class="absolute top-1/4 left-1/3 w-24 h-20 border-2 border-yellow-400 rounded-sm">
+<span class="absolute -top-5 left-0 bg-yellow-400 text-black text-[9px] px-1 font-bold">DENT 94%</span>
+</div>
+<div class="absolute bottom-1/3 right-1/4 w-32 h-16 border-2 border-primary rounded-sm">
+<span class="absolute -top-5 left-0 bg-primary text-white text-[9px] px-1 font-bold">SCRATCH 88%</span>
+</div>
+<div class="absolute top-2 left-2 bg-black/60 text-white text-[10px] px-2 py-1 uppercase rounded">YOLOv8 Detection</div>
+</div>
+<div class="relative aspect-video rounded border border-outline-variant overflow-hidden group">
+<img alt="U-Net Segmentation" class="w-full h-full object-cover grayscale" data-alt="A specialized forensic image segmentation of a vehicle where tampered regions are highlighted. Large, glowing semi-transparent red overlays cover specific parts of the car bumper where the digital signature is inconsistent. The rest of the car is shown in a desaturated, cool-toned grayscale. The aesthetic is focused, highlighting anomalies through high-contrast color coding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdyHFlGGWGizYzdZuC2CxHweu01-EfHhN-XTooyPsgUtJtVOLXTpJAkgs19bc0Rme8XTC-FjRXvODVh71c8wiN9dyB6-Yu64detsccnDTMRI9is9xlsT9vDuQQfF4HW5j3yeGmX6cR6FAn9Zf38t3A3dRjOSh-FnKi3YuDbsSpdPgix8aE9tgsSRKrRyJhnFMRzxrPUz4Gf94LeowGFvDx0raqdpnmqlpAgtpbcb-ZSfRTK2JFSBXh8p_hzRnwPVmVkZNVsVjyfd5I"/>
+<!-- Tamper Overlay -->
+<div class="absolute inset-0 bg-error/30 mix-blend-multiply flex items-center justify-center">
+<div class="border-2 border-error border-dashed p-4 rounded bg-error/10 animate-pulse">
+<span class="text-white text-xs font-bold drop-shadow-md">TAMPERED REGION DETECTED</span>
+</div>
+</div>
+<div class="absolute top-2 left-2 bg-error text-white text-[10px] px-2 py-1 uppercase rounded font-bold">U-Net Tamper Mask</div>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Analysis & Explainability -->
+<div class="ai-card p-md rounded shadow-sm">
+<div class="flex items-start gap-4">
+<div class="bg-tertiary-container p-2 rounded text-on-tertiary-container">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline-sm text-on-surface mb-2">AI Diagnostic Summary</h4>
+<p class="text-body-md text-on-surface-variant leading-relaxed mb-4">
+                                Deep learning ensemble detected high probability of <strong class="text-error">pixel inconsistency</strong> in the front-left headlight region. U-Net segmentation highlights a non-natural edge gradient (p &lt; 0.001) suggesting the damage was digitally superimposed from a separate incident catalog. EXIF metadata shows a mismatch between software signature and standard mobile ISP processing.
+                            </p>
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-white/50 p-sm rounded border border-tertiary/20">
+<p class="text-label-sm text-outline uppercase tracking-wider">Detection Confidence</p>
+<p class="font-headline-sm text-tertiary">98.2%</p>
+</div>
+<div class="bg-white/50 p-sm rounded border border-tertiary/20">
+<p class="text-label-sm text-outline uppercase tracking-wider">Model Variant</p>
+<p class="font-headline-sm text-tertiary">XGB-Ensemble</p>
+</div>
+<div class="bg-white/50 p-sm rounded border border-tertiary/20">
+<p class="text-label-sm text-outline uppercase tracking-wider">Processing Time</p>
+<p class="font-headline-sm text-tertiary">420ms</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- EXIF Metadata Table -->
+<div class="bg-surface-container-lowest rounded shadow-sm border border-outline-variant overflow-hidden">
+<div class="px-md py-sm bg-surface-container-high border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-label-md uppercase tracking-widest text-on-surface-variant">Embedded EXIF Metadata Analysis</h3>
+<span class="text-label-sm text-error font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning">warning</span>
+                            3 DISCREPANCIES FOUND
+                        </span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-md py-3 text-label-sm text-outline uppercase">Tag Name</th>
+<th class="px-md py-3 text-label-sm text-outline uppercase">Value</th>
+<th class="px-md py-3 text-label-sm text-outline uppercase">Analysis</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-md py-3 font-label-md text-on-surface">Make/Model</td>
+<td class="px-md py-3 text-body-sm">iPhone 14 Pro</td>
+<td class="px-md py-3 text-body-sm text-tertiary">Consistent</td>
+</tr>
+<tr class="bg-error/5 hover:bg-error/10 transition-colors">
+<td class="px-md py-3 font-label-md text-error">Software Signature</td>
+<td class="px-md py-3 text-body-sm font-bold text-error">Adobe Photoshop 24.1</td>
+<td class="px-md py-3 text-body-sm text-error">Anomalous / Edited</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-md py-3 font-label-md text-on-surface">DateTimeOriginal</td>
+<td class="px-md py-3 text-body-sm">2023:10:14 14:22:10</td>
+<td class="px-md py-3 text-body-sm text-tertiary">Consistent</td>
+</tr>
+<tr class="bg-error/5 hover:bg-error/10 transition-colors">
+<td class="px-md py-3 font-label-md text-error">GPS Correlation</td>
+<td class="px-md py-3 text-body-sm font-bold text-error">Missing / Stripped</td>
+<td class="px-md py-3 text-body-sm text-error">Suspicious stripping</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="px-md py-3 font-label-md text-on-surface">Color Space</td>
+<td class="px-md py-3 text-body-sm">sRGB</td>
+<td class="px-md py-3 text-body-sm text-tertiary">Consistent</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column (40%) -->
+<div class="col-span-12 lg:col-span-5 space-y-gutter">
+<!-- Fraud Analysis Summary Card -->
+<div class="bg-surface-container-lowest rounded shadow-sm border border-outline-variant overflow-hidden">
+<div class="p-md text-center border-b border-outline-variant bg-surface-container-low">
+<p class="text-label-sm text-outline uppercase tracking-widest mb-4">Total Fraud Probability Index</p>
+<!-- Donut Chart -->
+<div class="relative w-40 h-40 mx-auto">
+<svg class="w-full h-full" viewbox="0 0 36 36">
+<path class="stroke-surface-container-highest fill-none stroke-[3]" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+<path class="stroke-error fill-none stroke-[3] transition-all duration-1000" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="89, 100"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-display-lg text-error">89%</span>
+<span class="text-label-sm text-error font-bold uppercase">Critical Risk</span>
+</div>
+</div>
+<p class="mt-4 text-body-sm text-on-surface-variant italic">Confidence score calculated via Gradient Boosting Machine</p>
+</div>
+<div class="p-md space-y-4">
+<h4 class="font-label-md uppercase tracking-widest text-on-surface-variant">Indicator Breakdown</h4>
+<!-- Progress Bars -->
+<div class="space-y-3">
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="text-on-surface">Fake Image Detection</span>
+<span class="font-bold">92%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="text-on-surface">Image Tampering (Splicing)</span>
+<span class="font-bold">78%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 78%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="text-on-surface">Damage Consistency</span>
+<span class="font-bold text-tertiary">14%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 14%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="text-on-surface">Metadata Authenticity</span>
+<span class="font-bold">95%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 95%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-body-sm mb-1">
+<span class="text-on-surface font-bold text-error">Overall Probability Flag</span>
+<span class="font-bold text-error">HIGH</span>
+</div>
+<div class="w-full bg-surface-container-highest h-3 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 89%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Claim Metadata Card -->
+<div class="bg-surface-container-lowest rounded shadow-sm border border-outline-variant p-md space-y-4">
+<h4 class="font-label-md uppercase tracking-widest text-on-surface-variant">Claim Information</h4>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<p class="text-label-sm text-outline uppercase tracking-wider">Insured Party</p>
+<p class="font-body-md text-on-surface">Alexander Sterling</p>
+</div>
+<div>
+<p class="text-label-sm text-outline uppercase tracking-wider">Policy Number</p>
+<p class="font-body-md text-primary font-bold">POL-TX-9022-X</p>
+</div>
+<div>
+<p class="text-label-sm text-outline uppercase tracking-wider">Submission Date</p>
+<p class="font-body-md text-on-surface">Oct 14, 2023</p>
+</div>
+<div>
+<p class="text-label-sm text-outline uppercase tracking-wider">Estimated Payout</p>
+<p class="font-body-md text-on-surface">$12,450.00</p>
+</div>
+</div>
+</div>
+<!-- Decision Section -->
+<div class="bg-surface-container-lowest rounded shadow-sm border border-outline-variant p-md">
+<h4 class="font-label-md uppercase tracking-widest text-on-surface-variant mb-4">Investigator Decision</h4>
+<div class="space-y-4">
+<div class="relative">
+<label class="block text-label-sm text-outline uppercase mb-2">Internal Comments</label>
+<textarea class="w-full h-32 rounded border-outline-variant focus:border-primary focus:ring-1 focus:ring-primary text-body-md p-3 resize-none bg-surface-container-low" placeholder="Enter findings or justification for rejection..."></textarea>
+</div>
+<div class="flex gap-4">
+<button class="flex-1 py-4 px-6 bg-error text-white rounded font-label-md uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-opacity-90 transition-all shadow-sm active:scale-95">
+<span class="material-symbols-outlined" data-icon="block">block</span>
+                                Reject Claim
+                            </button>
+<button class="flex-1 py-4 px-6 bg-tertiary text-white rounded font-label-md uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-opacity-90 transition-all shadow-sm active:scale-95 opacity-50 cursor-not-allowed">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+                                Approve
+                            </button>
+</div>
+<div class="flex items-center gap-2 text-label-sm text-outline">
+<span class="material-symbols-outlined text-[16px]" data-icon="info">info</span>
+                            Decision will be logged with AI evidence attachment.
+                        </div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Micro-interaction for hover effects on neural images
+        document.querySelectorAll('.group').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                el.style.transform = 'scale(1.01)';
+                el.style.zIndex = '10';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'scale(1)';
+                el.style.zIndex = '1';
+            });
+        });
+    </script>
+</body></html>

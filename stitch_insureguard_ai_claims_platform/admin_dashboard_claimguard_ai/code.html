@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ClaimGuard AI | Admin System Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e1e2e8",
+                        "primary-fixed-dim": "#9ecaff",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "primary-fixed": "#d1e4ff",
+                        "surface-dim": "#d8dae0",
+                        "surface-container": "#eceef4",
+                        "on-surface": "#191c20",
+                        "secondary-container": "#b2c9fe",
+                        "inverse-on-surface": "#eff0f6",
+                        "tertiary-fixed": "#89f5e7",
+                        "outline": "#717781",
+                        "secondary-fixed-dim": "#afc6fb",
+                        "inverse-primary": "#9ecaff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001d36",
+                        "secondary": "#475e8c",
+                        "on-surface-variant": "#414750",
+                        "inverse-surface": "#2e3135",
+                        "surface-container-high": "#e6e8ee",
+                        "on-secondary-fixed-variant": "#2e4673",
+                        "on-primary-fixed-variant": "#00497c",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#ddfff9",
+                        "secondary-fixed": "#d8e2ff",
+                        "background": "#f8f9ff",
+                        "surface-tint": "#0b61a1",
+                        "surface-container-highest": "#e1e2e8",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f2f3f9",
+                        "surface": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "primary": "#005c9b",
+                        "tertiary": "#00655c",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#3c5482",
+                        "tertiary-fixed-dim": "#6bd8cb",
+                        "on-background": "#191c20",
+                        "on-primary-container": "#f5f8ff",
+                        "outline-variant": "#c1c7d2",
+                        "tertiary-container": "#008075",
+                        "on-secondary-fixed": "#001a41",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#00201d",
+                        "primary-container": "#2e75b6",
+                        "surface-bright": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .chart-bar { transition: height 0.6s ease-out; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Left Sidebar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-secondary-fixed-dim dark:bg-on-secondary-fixed flex flex-col shadow-sm z-50">
+<div class="p-6">
+<div class="flex flex-col gap-1">
+<span class="text-headline-sm font-headline-sm font-bold text-white">ClaimGuard AI</span>
+<span class="text-label-md font-label-md text-primary-fixed uppercase tracking-widest">Vigilance Engine</span>
+</div>
+</div>
+<nav class="flex-1 mt-4 px-2 space-y-1">
+<!-- Dashboard Active -->
+<a class="flex items-center gap-3 px-4 py-3 text-white border-l-4 border-primary-fixed bg-on-secondary-fixed-variant transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-body-md text-body-md">Claims Analysis</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">manage_search</span>
+<span class="font-body-md text-body-md">Investigation Queue</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span class="font-body-md text-body-md">Network Link Analysis</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-body-md text-body-md">Risk Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+<!-- CTA Action -->
+<div class="px-6 py-4">
+<button class="w-full py-2 bg-primary-container text-white font-label-md text-label-md rounded-lg hover:brightness-110 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                New Investigation
+            </button>
+</div>
+<div class="p-4 mt-auto border-t border-on-secondary-fixed-variant">
+<a class="flex items-center gap-3 px-4 py-2 text-outline-variant hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md text-body-md">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-outline-variant hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md text-body-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center h-16 px-8 ml-[260px] w-[calc(100%-260px)] bg-surface border-b border-outline-variant fixed top-0 z-40">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-body-md focus:ring-2 focus:ring-primary" placeholder="Global system search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container-high rounded-full">
+<span class="w-2 h-2 bg-tertiary rounded-full animate-pulse"></span>
+<span class="text-label-md font-label-md text-on-surface">System Live</span>
+</div>
+<button class="relative text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full border border-surface"></span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+<div class="text-right">
+<p class="font-label-md text-label-md text-on-surface">Admin Console</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Root Access</p>
+</div>
+<img alt="User Avatar" class="w-8 h-8 rounded-full bg-secondary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaQ4sX-kQyn1JN7Fmeq0jsKRWd8nDFcYO_jVD6CxDULEOl50kBl-k89bZJr2uJyuY2ixXzC-tXkpvB766Sfejwp-7Q1ju-oBK2MaI0MDjrPS2Jk9m7HTo99Prbj2qsLkWanGh61SErLG17FrO7OYg1GU1rNdLcJh-GTUIoKgKHiZ8SiKCMdNK4qwmlC4CXyWjroXDv-TRDH62qUESKds-X9AGyClD1fy8B628mlRhkIGLzm5G0q5s16uPubKl4OBLAePlnDaI2lGqD"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] pt-24 pb-12 px-8 min-h-screen">
+<!-- Top Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-8">
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined p-2 bg-primary-fixed-dim text-on-primary-fixed rounded-lg">group</span>
+<span class="text-tertiary text-label-sm font-bold">+12% vs LW</span>
+</div>
+<h3 class="text-on-surface-variant font-label-md text-label-md uppercase mb-1">Total Users</h3>
+<p class="text-display-lg font-display-lg">1,248</p>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined p-2 bg-secondary-container text-on-secondary-container rounded-lg">fact_check</span>
+<span class="text-error text-label-sm font-bold">+4% critical</span>
+</div>
+<h3 class="text-on-surface-variant font-label-md text-label-md uppercase mb-1">Active Claims</h3>
+<p class="text-display-lg font-display-lg">842</p>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined p-2 bg-tertiary-fixed text-on-tertiary-fixed rounded-lg">psychology</span>
+<span class="text-on-surface-variant text-label-sm font-bold">8 Live Engines</span>
+</div>
+<h3 class="text-on-surface-variant font-label-md text-label-md uppercase mb-1">Models Running</h3>
+<p class="text-display-lg font-display-lg">14</p>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm flex flex-col">
+<div class="flex justify-between items-start mb-4">
+<span class="material-symbols-outlined p-2 bg-primary-container text-white rounded-lg">bolt</span>
+<span class="text-tertiary text-label-sm font-bold">Optimal</span>
+</div>
+<h3 class="text-on-surface-variant font-label-md text-label-md uppercase mb-1">Uptime %</h3>
+<p class="text-display-lg font-display-lg">99.98%</p>
+</div>
+</div>
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter mb-8">
+<!-- Bar Chart: Claims by Risk -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<div>
+<h2 class="text-headline-sm font-headline-sm">Claims by Risk Profile</h2>
+<p class="text-body-sm text-on-surface-variant">Daily distribution of risk severity across active intake.</p>
+</div>
+<select class="bg-surface-container border-none rounded-lg text-label-md">
+<option>Last 7 Days</option>
+<option>Last 30 Days</option>
+</select>
+</div>
+<div class="h-64 flex items-end justify-between gap-4 px-4">
+<!-- Fake Bar Chart -->
+<div class="flex flex-col items-center flex-1 gap-1">
+<div class="w-full flex flex-col-reverse h-48 bg-surface-container rounded-t-lg overflow-hidden">
+<div class="h-[20%] bg-error/80 w-full" title="High"></div>
+<div class="h-[30%] bg-secondary-container w-full" title="Medium"></div>
+<div class="h-[40%] bg-tertiary/60 w-full" title="Low"></div>
+</div>
+<span class="text-label-sm text-on-surface-variant">Mon</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-1">
+<div class="w-full flex flex-col-reverse h-48 bg-surface-container rounded-t-lg overflow-hidden">
+<div class="h-[15%] bg-error/80 w-full"></div>
+<div class="h-[25%] bg-secondary-container w-full"></div>
+<div class="h-[55%] bg-tertiary/60 w-full"></div>
+</div>
+<span class="text-label-sm text-on-surface-variant">Tue</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-1">
+<div class="w-full flex flex-col-reverse h-48 bg-surface-container rounded-t-lg overflow-hidden">
+<div class="h-[35%] bg-error/80 w-full"></div>
+<div class="h-[20%] bg-secondary-container w-full"></div>
+<div class="h-[30%] bg-tertiary/60 w-full"></div>
+</div>
+<span class="text-label-sm text-on-surface-variant">Wed</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-1">
+<div class="w-full flex flex-col-reverse h-48 bg-surface-container rounded-t-lg overflow-hidden">
+<div class="h-[10%] bg-error/80 w-full"></div>
+<div class="h-[40%] bg-secondary-container w-full"></div>
+<div class="h-[45%] bg-tertiary/60 w-full"></div>
+</div>
+<span class="text-label-sm text-on-surface-variant">Thu</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-1">
+<div class="w-full flex flex-col-reverse h-48 bg-surface-container rounded-t-lg overflow-hidden">
+<div class="h-[25%] bg-error/80 w-full"></div>
+<div class="h-[25%] bg-secondary-container w-full"></div>
+<div class="h-[40%] bg-tertiary/60 w-full"></div>
+</div>
+<span class="text-label-sm text-on-surface-variant">Fri</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-1">
+<div class="w-full flex flex-col-reverse h-48 bg-surface-container rounded-t-lg overflow-hidden">
+<div class="h-[5%] bg-error/80 w-full"></div>
+<div class="h-[15%] bg-secondary-container w-full"></div>
+<div class="h-[70%] bg-tertiary/60 w-full"></div>
+</div>
+<span class="text-label-sm text-on-surface-variant">Sat</span>
+</div>
+<div class="flex flex-col items-center flex-1 gap-1">
+<div class="w-full flex flex-col-reverse h-48 bg-surface-container rounded-t-lg overflow-hidden">
+<div class="h-[8%] bg-error/80 w-full"></div>
+<div class="h-[12%] bg-secondary-container w-full"></div>
+<div class="h-[65%] bg-tertiary/60 w-full"></div>
+</div>
+<span class="text-label-sm text-on-surface-variant">Sun</span>
+</div>
+</div>
+<div class="flex justify-center gap-6 mt-6">
+<div class="flex items-center gap-2"><div class="w-3 h-3 bg-error/80 rounded-sm"></div><span class="text-label-sm">High Risk</span></div>
+<div class="flex items-center gap-2"><div class="w-3 h-3 bg-secondary-container rounded-sm"></div><span class="text-label-sm">Medium Risk</span></div>
+<div class="flex items-center gap-2"><div class="w-3 h-3 bg-tertiary/60 rounded-sm"></div><span class="text-label-sm">Low Risk</span></div>
+</div>
+</div>
+<!-- Donut Chart: Status Breakdown -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col">
+<h2 class="text-headline-sm font-headline-sm mb-1">Status Breakdown</h2>
+<p class="text-body-sm text-on-surface-variant mb-6">Workflow distribution</p>
+<div class="flex-1 flex flex-col items-center justify-center">
+<!-- SVG Donut Chart -->
+<div class="relative w-48 h-48">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#eceef4" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#005c9b" stroke-dasharray="60 40" stroke-dashoffset="0" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#008075" stroke-dasharray="25 75" stroke-dashoffset="-60" stroke-width="4"></circle>
+<circle cx="18" cy="18" fill="transparent" r="16" stroke="#ba1a1a" stroke-dasharray="15 85" stroke-dashoffset="-85" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-headline-md font-bold">842</span>
+<span class="text-[10px] uppercase text-on-surface-variant">Total active</span>
+</div>
+</div>
+</div>
+<div class="space-y-2 mt-6">
+<div class="flex justify-between items-center text-body-sm">
+<span class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-primary"></div>Processing</span>
+<span class="font-bold">60%</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-tertiary-container"></div>Approved</span>
+<span class="font-bold">25%</span>
+</div>
+<div class="flex justify-between items-center text-body-sm">
+<span class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-error"></div>Rejected</span>
+<span class="font-bold">15%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-4 gap-gutter">
+<!-- User Management Table -->
+<div class="xl:col-span-3 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant flex justify-between items-center">
+<h2 class="text-headline-sm font-headline-sm">User Management</h2>
+<button class="text-primary font-label-md text-label-md hover:underline">View All Users</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md uppercase">
+<tr>
+<th class="px-6 py-3">User ID</th>
+<th class="px-6 py-3">Name</th>
+<th class="px-6 py-3">Role</th>
+<th class="px-6 py-3">Status</th>
+<th class="px-6 py-3 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-4 font-body-md text-primary font-bold">#USR-8821</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed font-bold text-xs">SK</div>
+<span class="font-body-md text-on-surface">Sarah Kinsley</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container-high rounded-md text-[11px] font-bold text-on-surface-variant">Senior Investigator</span>
+</td>
+<td class="px-6 py-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-1 hover:text-error"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-4 font-body-md text-primary font-bold">#USR-9012</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed font-bold text-xs">RM</div>
+<span class="font-body-md text-on-surface">Robert Miller</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container-high rounded-md text-[11px] font-bold text-on-surface-variant">Risk Analyst</span>
+</td>
+<td class="px-6 py-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-1 hover:text-error"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-4 font-body-md text-primary font-bold">#USR-7433</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold text-xs">JP</div>
+<span class="font-body-md text-on-surface">Jane Pearson</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-surface-container-high rounded-md text-[11px] font-bold text-on-surface-variant">Claims Processor</span>
+</td>
+<td class="px-6 py-4">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1 hover:text-primary"><span class="material-symbols-outlined">edit</span></button>
+<button class="p-1 hover:text-error"><span class="material-symbols-outlined">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Model Management Sidebar UI -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden h-fit">
+<div class="px-6 py-4 border-b border-outline-variant bg-on-secondary-fixed text-white">
+<h2 class="text-headline-sm font-headline-sm">Model Core</h2>
+<p class="text-xs opacity-70">Active Engine Versions</p>
+</div>
+<div class="p-4 space-y-4">
+<!-- Model Card -->
+<div class="p-4 bg-surface-container-low rounded-lg border-l-4 border-tertiary">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-bold text-body-md text-on-surface">EfficientNet v2.1</h4>
+<p class="text-[11px] text-on-surface-variant">Vision &amp; Feature Extraction</p>
+</div>
+<span class="text-[10px] font-bold text-tertiary">ACTIVE</span>
+</div>
+<div class="flex justify-between items-end mt-4">
+<div>
+<p class="text-[10px] text-outline uppercase font-bold">Last Trained</p>
+<p class="text-body-sm font-medium">Oct 12, 2023</p>
+</div>
+<button class="px-3 py-1 bg-white border border-outline-variant rounded text-label-md hover:bg-surface-container transition-colors">Retrain</button>
+</div>
+</div>
+<!-- Model Card -->
+<div class="p-4 bg-surface-container-low rounded-lg border-l-4 border-primary">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-bold text-body-md text-on-surface">YOLO v8</h4>
+<p class="text-[11px] text-on-surface-variant">Object &amp; Damage Detection</p>
+</div>
+<span class="text-[10px] font-bold text-primary">IDLE</span>
+</div>
+<div class="flex justify-between items-end mt-4">
+<div>
+<p class="text-[10px] text-outline uppercase font-bold">Last Trained</p>
+<p class="text-body-sm font-medium">Nov 04, 2023</p>
+</div>
+<button class="px-3 py-1 bg-white border border-outline-variant rounded text-label-md hover:bg-surface-container transition-colors">Retrain</button>
+</div>
+</div>
+<!-- Model Card -->
+<div class="p-4 bg-surface-container-low rounded-lg border-l-4 border-error">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h4 class="font-bold text-body-md text-on-surface">LSTM FraudNet</h4>
+<p class="text-[11px] text-on-surface-variant">Temporal Pattern Analysis</p>
+</div>
+<span class="text-[10px] font-bold text-error">UPDATING</span>
+</div>
+<div class="w-full bg-outline-variant h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-error h-full w-[65%]"></div>
+</div>
+<div class="flex justify-between items-end mt-4">
+<div>
+<p class="text-[10px] text-outline uppercase font-bold">Training Progress</p>
+<p class="text-body-sm font-medium">65% Complete</p>
+</div>
+</div>
+</div>
+<button class="w-full py-2 flex items-center justify-center gap-2 border-2 border-dashed border-outline-variant rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">upload</span>
+<span class="font-label-md text-label-md">Deploy New Model</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple interactivity for demonstration
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.95)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('ring-2', 'ring-primary');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('ring-2', 'ring-primary');
+        });
+    </script>
+</body></html>

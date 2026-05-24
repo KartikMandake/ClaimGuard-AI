@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ClaimGuard AI - Claims Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ai-accent-card {
+            border-left: 4px solid #008075;
+            background-color: rgba(240, 255, 212, 0.2);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c1c7d2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #717781;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e1e2e8",
+                        "primary-fixed-dim": "#9ecaff",
+                        "on-tertiary-fixed-variant": "#005049",
+                        "primary-fixed": "#d1e4ff",
+                        "surface-dim": "#d8dae0",
+                        "surface-container": "#eceef4",
+                        "on-surface": "#191c20",
+                        "secondary-container": "#b2c9fe",
+                        "inverse-on-surface": "#eff0f6",
+                        "tertiary-fixed": "#89f5e7",
+                        "outline": "#717781",
+                        "secondary-fixed-dim": "#afc6fb",
+                        "inverse-primary": "#9ecaff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#001d36",
+                        "secondary": "#475e8c",
+                        "on-surface-variant": "#414750",
+                        "inverse-surface": "#2e3135",
+                        "surface-container-high": "#e6e8ee",
+                        "on-secondary-fixed-variant": "#2e4673",
+                        "on-primary-fixed-variant": "#00497c",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#ddfff9",
+                        "secondary-fixed": "#d8e2ff",
+                        "background": "#f8f9ff",
+                        "surface-tint": "#0b61a1",
+                        "surface-container-highest": "#e1e2e8",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-container-low": "#f2f3f9",
+                        "surface": "#f8f9ff",
+                        "on-error-container": "#93000a",
+                        "primary": "#005c9b",
+                        "tertiary": "#00655c",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#3c5482",
+                        "tertiary-fixed-dim": "#6bd8cb",
+                        "on-background": "#191c20",
+                        "on-primary-container": "#f5f8ff",
+                        "outline-variant": "#c1c7d2",
+                        "tertiary-container": "#008075",
+                        "on-secondary-fixed": "#001a41",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#00201d",
+                        "primary-container": "#2e75b6",
+                        "surface-bright": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "sidebar-width": "260px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "gutter": "20px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "header-height": "64px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                        "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background font-body-md text-on-background">
+<!-- Fixed Side Navigation -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-secondary-fixed-dim dark:bg-on-secondary-fixed flex flex-col shadow-sm">
+<!-- Brand Header -->
+<div class="px-6 py-8">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<div>
+<h1 class="text-headline-sm font-headline-sm font-bold text-white leading-tight">ClaimGuard AI</h1>
+<p class="text-label-sm text-outline-variant tracking-wider uppercase">Vigilance Engine</p>
+</div>
+</div>
+</div>
+<!-- Main Navigation Tabs -->
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-white border-l-4 border-primary-fixed bg-on-secondary-fixed-variant transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="font-body-md">Claims Analysis</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">manage_search</span>
+<span class="font-body-md">Investigation Queue</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span class="font-body-md">Network Link Analysis</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-body-md">Risk Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</nav>
+<!-- CTA Action -->
+<div class="px-4 py-6">
+<button class="w-full flex items-center justify-center gap-2 bg-primary py-3 rounded-lg text-white font-label-md hover:bg-primary-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Investigation
+            </button>
+</div>
+<!-- Footer Nav -->
+<div class="mt-auto px-4 py-6 space-y-1 border-t border-on-secondary-fixed-variant/30">
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-md">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-white hover:bg-on-secondary-fixed-variant transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-md">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="ml-[260px] min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center h-16 px-8 bg-surface border-b border-outline-variant sticky top-0 z-10 shadow-sm">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full h-10 pl-10 pr-4 bg-surface-container-low border border-outline-variant rounded-full text-body-md focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all" placeholder="Search claims, policy IDs or customers..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 px-3 py-1 bg-surface-container rounded-full">
+<span class="w-2 h-2 bg-tertiary rounded-full animate-pulse"></span>
+<span class="text-label-md text-on-surface-variant uppercase tracking-tighter">Senior Investigator</span>
+</div>
+<div class="flex gap-3">
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors active:scale-95">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="font-label-md text-on-surface">Alex Mercer</p>
+<p class="text-[10px] text-outline uppercase font-bold tracking-widest leading-none">ID: CG-9421</p>
+</div>
+<img alt="User Avatar" class="w-10 h-10 rounded-full border border-outline-variant object-cover" data-alt="A professional close-up portrait of a senior insurance investigator in a modern office. The man is wearing a tailored grey suit and spectacles, looking directly at the camera with a confident and vigilant expression. The background is a blurred high-end corporate setting with soft architectural lighting and cool blue tones, emphasizing authority and objectivity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOqTLJBk2FiDbYSz_lsoZFAHDXDbLjyibHrZ7CdcVJtB31Wd8u8HoEGS_8A63DbSTPoAo0vjx5Id666VzlqobY0ew2jeczmqMJJh0zU1ONb2O1Y5q7j8Z8xMj4Cdj7FgOmMZI5zPy52yUYiYwZqNFUK5Wakt4aktDqPPJp1ri8IJbna-8TsTycf091btCVfijXmVQlHXFpBjdHffOpyFEONdPndUMGQ4Tl8WPfvC6f0kH-K_ssFiTlsTI1A0APmwIF6SvS3dtrrVXR"/>
+</div>
+</div>
+</header>
+<!-- Dashboard Content Area -->
+<div class="p-8">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-display-lg font-display-lg text-on-surface">Claims Dashboard</h2>
+<p class="text-body-md text-on-surface-variant mt-1">Real-time surveillance of pending and high-risk claims.</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface border border-outline-variant rounded-lg text-label-md hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                        Last 30 Days
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-label-md hover:bg-primary-container transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export Analysis
+                    </button>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-8">
+<!-- Stat Card 1 -->
+<div class="bg-white p-md rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-primary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<span class="text-label-sm text-tertiary flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-xs">trending_up</span> +12%
+                        </span>
+</div>
+<div class="mt-4">
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide">Total Claims</p>
+<p class="text-display-lg font-display-lg text-on-surface">1,482</p>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-white p-md rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-secondary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-secondary">pending_actions</span>
+</div>
+<span class="text-label-sm text-outline flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-xs">remove</span> stable
+                        </span>
+</div>
+<div class="mt-4">
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide">Pending</p>
+<p class="text-display-lg font-display-lg text-on-surface">342</p>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-white p-md rounded-xl border border-error/20 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-error-container/10 rounded-lg">
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<span class="text-label-sm text-error flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-xs">trending_up</span> +5%
+                        </span>
+</div>
+<div class="mt-4">
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide">High Risk</p>
+<p class="text-display-lg font-display-lg text-error">84</p>
+</div>
+</div>
+<!-- Stat Card 4 -->
+<div class="bg-white p-md rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div class="p-2 bg-tertiary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-tertiary">verified_user</span>
+</div>
+<span class="text-label-sm text-tertiary flex items-center gap-1 font-bold">
+<span class="material-symbols-outlined text-xs">trending_up</span> +18%
+                        </span>
+</div>
+<div class="mt-4">
+<p class="text-label-md text-on-surface-variant uppercase tracking-wide">Approved</p>
+<p class="text-display-lg font-display-lg text-on-surface">956</p>
+</div>
+</div>
+</div>
+<!-- Filter Bar & AI Summary -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-6">
+<!-- Filter Section -->
+<div class="lg:col-span-8 bg-white p-4 rounded-xl border border-outline-variant shadow-sm flex flex-wrap items-center gap-4">
+<div class="flex items-center gap-2 border-r border-outline-variant pr-4 mr-2">
+<span class="material-symbols-outlined text-outline">filter_list</span>
+<span class="text-label-md text-on-surface-variant uppercase">Filters</span>
+</div>
+<select class="h-9 px-3 border border-outline-variant rounded-lg bg-surface-container-lowest text-body-sm focus:border-primary outline-none">
+<option>All Risk Levels</option>
+<option>High Risk</option>
+<option>Medium Risk</option>
+<option>Low Risk</option>
+</select>
+<select class="h-9 px-3 border border-outline-variant rounded-lg bg-surface-container-lowest text-body-sm focus:border-primary outline-none">
+<option>All Statuses</option>
+<option>Pending</option>
+<option>Under Review</option>
+<option>Approved</option>
+<option>Rejected</option>
+</select>
+<select class="h-9 px-3 border border-outline-variant rounded-lg bg-surface-container-lowest text-body-sm focus:border-primary outline-none">
+<option>Assigned To</option>
+<option>Me</option>
+<option>Unassigned</option>
+<option>Team Alpha</option>
+</select>
+<div class="flex-1 min-w-[120px]">
+<input class="w-full h-9 px-3 border border-outline-variant rounded-lg bg-surface-container-lowest text-body-sm focus:border-primary outline-none" placeholder="Reg/ID Search..." type="text"/>
+</div>
+</div>
+<!-- AI Quick Insight -->
+<div class="lg:col-span-4 ai-accent-card p-4 rounded-xl shadow-sm flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<div>
+<p class="text-label-md font-bold text-on-tertiary-fixed-variant">AI VIGILANCE UPDATE</p>
+<p class="text-body-sm text-on-surface-variant leading-tight">3 new high-risk anomalies detected in Southeast region. Machine confidence: 94.2%.</p>
+</div>
+</div>
+</div>
+<!-- Main Data Table Container -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="px-6 py-4 text-label-md text-on-surface-variant uppercase tracking-wider">Claim ID</th>
+<th class="px-6 py-4 text-label-md text-on-surface-variant uppercase tracking-wider">Customer</th>
+<th class="px-6 py-4 text-label-md text-on-surface-variant uppercase tracking-wider">Submitted</th>
+<th class="px-6 py-4 text-label-md text-on-surface-variant uppercase tracking-wider">Vehicle Reg</th>
+<th class="px-6 py-4 text-label-md text-on-surface-variant uppercase tracking-wider">Fraud Score</th>
+<th class="px-6 py-4 text-label-md text-on-surface-variant uppercase tracking-wider">Risk Level</th>
+<th class="px-6 py-4 text-label-md text-on-surface-variant uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-label-md text-on-surface-variant uppercase tracking-wider">Assigned</th>
+<th class="px-6 py-4 text-label-md text-on-surface-variant uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-4 text-body-md font-bold text-primary">#CLM-82910</td>
+<td class="px-6 py-4 text-body-md font-medium text-on-surface">Sarah Jenkins</td>
+<td class="px-6 py-4 text-body-sm text-on-surface-variant">2023-11-24</td>
+<td class="px-6 py-4 text-body-sm font-mono text-on-surface-variant">AX72 KPL</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-error h-full" style="width: 88%"></div>
+</div>
+<span class="text-label-sm text-on-surface-variant">88%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-error text-white text-[10px] font-bold rounded uppercase flex items-center gap-1 w-fit">
+                                        High
+                                        <span class="text-[8px] opacity-80">94%</span>
+</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container text-label-sm rounded-full border border-secondary-container">Under Review</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-container text-white flex items-center justify-center text-[10px] font-bold">AM</div>
+<span class="text-body-sm text-on-surface-variant">Me</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="px-4 py-1.5 bg-primary text-white text-label-md rounded hover:bg-primary-container transition-all active:scale-95">Review</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-4 text-body-md font-bold text-primary">#CLM-82894</td>
+<td class="px-6 py-4 text-body-md font-medium text-on-surface">Michael Thorne</td>
+<td class="px-6 py-4 text-body-sm text-on-surface-variant">2023-11-23</td>
+<td class="px-6 py-4 text-body-sm font-mono text-on-surface-variant">GJ22 WMR</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-tertiary h-full" style="width: 12%"></div>
+</div>
+<span class="text-label-sm text-on-surface-variant">12%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-tertiary text-white text-[10px] font-bold rounded uppercase flex items-center gap-1 w-fit">
+                                        Low
+                                        <span class="text-[8px] opacity-80">98%</span>
+</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-tertiary-container/10 text-on-tertiary-fixed-variant text-label-sm rounded-full border border-tertiary-container/20">Approved</span>
+</td>
+<td class="px-6 py-4">
+<span class="text-body-sm text-outline italic">System Auto</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="px-4 py-1.5 bg-surface border border-outline-variant text-on-surface text-label-md rounded hover:bg-surface-container transition-all">Details</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-4 text-body-md font-bold text-primary">#CLM-82881</td>
+<td class="px-6 py-4 text-body-md font-medium text-on-surface">Elena Rodriguez</td>
+<td class="px-6 py-4 text-body-sm text-on-surface-variant">2023-11-23</td>
+<td class="px-6 py-4 text-body-sm font-mono text-on-surface-variant">BV69 TXS</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-orange-500 h-full" style="width: 52%"></div>
+</div>
+<span class="text-label-sm text-on-surface-variant">52%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-orange-500 text-white text-[10px] font-bold rounded uppercase flex items-center gap-1 w-fit">
+                                        Medium
+                                        <span class="text-[8px] opacity-80">82%</span>
+</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-primary-container/10 text-on-primary-fixed-variant text-label-sm rounded-full border border-primary-container/20">Pending</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-secondary-fixed-dim text-on-secondary-fixed flex items-center justify-center text-[10px] font-bold">JW</div>
+<span class="text-body-sm text-on-surface-variant">J. Wilson</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="px-4 py-1.5 bg-primary text-white text-label-md rounded hover:bg-primary-container transition-all active:scale-95">Review</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="px-6 py-4 text-body-md font-bold text-primary">#CLM-82875</td>
+<td class="px-6 py-4 text-body-md font-medium text-on-surface">David Chen</td>
+<td class="px-6 py-4 text-body-sm text-on-surface-variant">2023-11-22</td>
+<td class="px-6 py-4 text-body-sm font-mono text-on-surface-variant">LR21 YHG</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-24 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-error h-full" style="width: 91%"></div>
+</div>
+<span class="text-label-sm text-on-surface-variant">91%</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-error text-white text-[10px] font-bold rounded uppercase flex items-center gap-1 w-fit">
+                                        High
+                                        <span class="text-[8px] opacity-80">96%</span>
+</span>
+</td>
+<td class="px-6 py-4">
+<span class="px-3 py-1 bg-secondary-container/20 text-on-secondary-container text-label-sm rounded-full border border-secondary-container">Under Review</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-primary-container text-white flex items-center justify-center text-[10px] font-bold">AM</div>
+<span class="text-body-sm text-on-surface-variant">Me</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="px-4 py-1.5 bg-primary text-white text-label-md rounded hover:bg-primary-container transition-all active:scale-95">Review</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="bg-surface-container-low px-6 py-4 flex items-center justify-between border-t border-outline-variant">
+<p class="text-body-sm text-on-surface-variant">Showing 1 to 4 of 342 pending claims</p>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded hover:bg-surface-container-high transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white text-label-md">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container-high text-label-md transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container-high text-label-md transition-colors">3</button>
+<span class="mx-1 text-outline">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-surface-container-high text-label-md transition-colors">86</button>
+<button class="p-1.5 rounded hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Simple micro-interaction for stats cards
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.classList.add('scale-[1.02]');
+            });
+            card.addEventListener('mouseleave', () => {
+                card.classList.remove('scale-[1.02]');
+            });
+        });
+    </script>
+</body></html>
